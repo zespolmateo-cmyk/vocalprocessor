@@ -23,7 +23,7 @@ else()
     FetchContent_MakeAvailable(JUCE)
 endif()
 
-juce_add_plugin(MateoVocalProcessor)
+juce_add_plugin(MateoVocalProcessor
     COMPANY_NAME                "Mateo"
     COMPANY_WEBSITE             ""
     PRODUCT_NAME                "Mateo Vocal Processor"
@@ -38,18 +38,18 @@ juce_add_plugin(MateoVocalProcessor)
     COPY_PLUGIN_AFTER_BUILD     FALSE
     VST3_CATEGORIES             Fx
     FORMATS                     VST3 Standalone
-
+)
 set(MVP_SOURCES
-    Source/Parameters.cpp
-    Source/SampleSource.cpp
-    Source/Transforms.cpp
-    Source/Engine.cpp
-    Source/Presets.cpp
-    Source/PluginProcessor.cpp
-    Source/MateoLookAndFeel.cpp
-    Source/Components.cpp
-    Source/Panels.cpp
-    Source/PluginEditor.cpp)
+    Parameters.cpp
+    SampleSource.cpp
+    Transforms.cpp
+    Engine.cpp
+    Presets.cpp
+    PluginProcessor.cpp
+    MateoLookAndFeel.cpp
+    Components.cpp
+    Panels.cpp
+    PluginEditor.cpp)
 
 target_sources(MateoVocalProcessor PRIVATE ${MVP_SOURCES})
 
