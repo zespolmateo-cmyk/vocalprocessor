@@ -23,7 +23,7 @@ else()
     FetchContent_MakeAvailable(JUCE)
 endif()
 
-juce_add_plugin(MateoVocalProcessor
+juce_add_plugin(MateoVocalProcessor)
     COMPANY_NAME                "Mateo"
     COMPANY_WEBSITE             ""
     PRODUCT_NAME                "Mateo Vocal Processor"
