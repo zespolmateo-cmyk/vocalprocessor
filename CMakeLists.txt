@@ -30,14 +30,14 @@ juce_add_plugin(MateoVocalProcessor
     VERSION                     1.0.0
     PLUGIN_MANUFACTURER_CODE    Mteo
     PLUGIN_CODE                 MVoP
-    IS_SYNTH                    TRUE
-    NEEDS_MIDI_INPUT            TRUE
+    IS_SYNTH                    FALSE
+    NEEDS_MIDI_INPUT            FALSE
     NEEDS_MIDI_OUTPUT           FALSE
     IS_MIDI_EFFECT              FALSE
     EDITOR_WANTS_KEYBOARD_FOCUS TRUE
     COPY_PLUGIN_AFTER_BUILD     FALSE
-    VST3_CATEGORIES             Instrument Sampler
-    FORMATS                     VST3 Standalone)
+    VST3_CATEGORIES             Fx
+    FORMATS                     VST3 Standalone
 
 set(MVP_SOURCES
     Source/Parameters.cpp
