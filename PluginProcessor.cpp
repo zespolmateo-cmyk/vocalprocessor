@@ -77,13 +77,7 @@ bool MateoVocalProcessorAudioProcessor::isBusesLayoutSupported (const BusesLayou
 
     return in == out;
 }
-Wysłano
-Napisz wiadomość
-Napisz wiadomość
 
-    const auto out = layouts.getMainOutputChannelSet();
-    return out == juce::AudioChannelSet::stereo() || out == juce::AudioChannelSet::mono();
-}
 
 void MateoVocalProcessorAudioProcessor::readParams (mvp::EngineParams& p) const noexcept
 {
