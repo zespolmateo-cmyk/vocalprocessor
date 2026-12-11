@@ -2,7 +2,9 @@
 #include "PluginEditor.h"
 
 MateoVocalProcessorAudioProcessor::MateoVocalProcessorAudioProcessor()
-    : AudioProcessor (BusesProperties().withOutput ("Output", juce::AudioChannelSet::stereo(), true)),
+   : AudioProcessor (BusesProperties()
+                        .withInput  ("Input",  juce::AudioChannelSet::stereo(), true)
+                        .withOutput ("Output", juce::AudioChannelSet::stereo(), true)),
       apvts (*this, nullptr, "MateoVocalProcessor", mvp::createParameterLayout()),
       presets (*this)
 {
@@ -67,6 +69,18 @@ void MateoVocalProcessorAudioProcessor::releaseResources()
 
 bool MateoVocalProcessorAudioProcessor::isBusesLayoutSupported (const BusesLayout& layouts) const
 {
+    const auto in  = layouts.getMainInputChannelSet();
+    const auto out = layouts.getMainOutputChannelSet();
+
+    if (out != juce::AudioChannelSet::stereo() && out != juce::AudioChannelSet::mono())
+        return false;
+
+    return in == out;
+}
+Wysłano
+Napisz wiadomość
+Napisz wiadomość
+
     const auto out = layouts.getMainOutputChannelSet();
     return out == juce::AudioChannelSet::stereo() || out == juce::AudioChannelSet::mono();
 }
