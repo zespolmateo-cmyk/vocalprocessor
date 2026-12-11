@@ -1,0 +1,30 @@
+name: Build Mateo Vocal Processor (Windows VST3)
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Configure (CMake, 64-bit)
+        run: cmake -S . -B build -A x64
+
+      - name: Build VST3 + Standalone (Release)
+        run: cmake --build build --config Release --target MateoVocalProcessor_VST3 MateoVocalProcessor_Standalone --parallel
+
+      - name: Upload VST3
+        uses: actions/upload-artifact@v4
+        with:
+          name: Mateo-Vocal-Processor-VST3-Windows-x64
+          path: build/MateoVocalProcessor_artefacts/Release/VST3/
+
+      - name: Upload Standalone
+        uses: actions/upload-artifact@v4
+        with:
+          name: Mateo-Vocal-Processor-Standalone-Windows-x64
+          path: build/MateoVocalProcessor_artefacts/Release/Standalone/
