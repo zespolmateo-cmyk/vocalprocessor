@@ -922,8 +922,11 @@ void Engine::renderVoices (int start, int num, const EngineParams& p) noexcept
 
 void Engine::process (juce::AudioBuffer<float>& out, const juce::MidiBuffer& midi, const EngineParams& p) noexcept
 {
-    out.clear();
-    if (! prepared) return;
+    if (! prepared)
+    {
+        out.clear();
+        return;
+    }
     const int total = out.getNumSamples();
     for (int offset = 0; offset < total; offset += blockSize)
         processChunk (out, offset, juce::jmin (blockSize, total - offset), midi, p);
@@ -934,6 +937,14 @@ void Engine::processChunk (juce::AudioBuffer<float>& out, int offset, int n, con
 {
     for (auto* b : { &busA, &busB, &sendD, &sendR })
         b->clear (0, n);
+
+    // 0) Wprowadzenie sygnalu ze sciezki audio do Layer A
+    const int inCh = out.getNumChannels();
+    if (inCh > 0)
+    {
+        busA.copyFrom (0, 0, out, 0, offset, n);
+        busA.copyFrom (1, 0, out, inCh > 1 ? 1 : 0, offset, n);
+    }
 
     // 1) voices (sample accurate MIDI)
     int pos = 0;
@@ -946,7 +957,6 @@ void Engine::processChunk (juce::AudioBuffer<float>& out, int offset, int n, con
         handleMidi (meta.getMessage(), p);
     }
     if (pos < n) renderVoices (pos, n - pos, p);
-
     // 2) per-layer FX + sends
     const double inc1 = 2.0 * kPiD * p.motionSpeed / sr;
     const double inc2 = inc1 * 0.77;
